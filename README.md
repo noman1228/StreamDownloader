@@ -24,7 +24,7 @@ Automated Stream Deck plugin installer for Windows. Download and install Elgato 
 1. **Clone or download the repository:**
 
 ```cmd
-git clone <repo-url>
+git clone https://github.com/noman1228/StreamDownloader.git
 cd StreamDownloader
 ```
 
@@ -275,10 +275,4 @@ If the app keeps opening a browser window despite headless mode:
 - Log in once through the opened window; credentials are cached
 - Subsequent runs use cached cookies in headless mode
 
-## License
 
-[Add license here if applicable]
-
-## Support
-
-For issues or feature requests, please open a GitHub issue or contact the maintainers.
