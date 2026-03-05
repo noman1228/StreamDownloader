@@ -46,6 +46,36 @@ python -m playwright install chromium
 python PluginDown.py
 ```
 
+### Optional: Building a Standalone Executable
+
+To create a self-contained Windows executable (no Python required):
+
+**Easy way (Windows):**
+```cmd
+build.bat
+```
+
+**Manual way:**
+```cmd
+python build_exe.py
+```
+
+This will:
+- Install PyInstaller
+- Bundle Python, all dependencies, and the Chromium browser
+- Create `dist/StreamDownloader/StreamDownloader.exe`
+- The build takes 5-10 minutes and creates a ~500 MB folder
+
+**Share the executable:**
+- Zip the `dist/StreamDownloader` folder
+- Users can extract and run `StreamDownloader.exe` directly
+- No Python installation needed
+
+**Build requirements:**
+```cmd
+pip install -r requirements-dev.txt
+```
+
 ## Usage
 
 ### GUI Mode (Default)
