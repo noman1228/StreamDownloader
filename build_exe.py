@@ -57,7 +57,9 @@ def main():
         f"--onedir "
         f"--windowed "
         f"--name StreamDownloader "
-        f"--add-data \"{base_dir};.\" "
+        f"--collect-all playwright "
+        f"--collect-all PySide6 "
+        f"--noconfirm "
         f"PluginDown.py"
     )
     

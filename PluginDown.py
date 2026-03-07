@@ -282,16 +282,26 @@ def register_protocol_handler(scheme: str, script_path: Path):
     Registers URL protocol handler in HKCU:
       HKEY_CURRENT_USER\Software\Classes\<scheme>\shell\open\command
     Launches:
-      python "<script_path>" --protocol "%1"
+      - If running as exe: <exe_path> --protocol "%1"
+      - If running as script: python "<script_path>" --protocol "%1"
     """
     if os.name != "nt":
         raise RuntimeError("Protocol handler registration is Windows-only.")
 
     import winreg
 
-    python_exe = Path(sys.executable).resolve()
-    script_path = script_path.resolve()
-    cmd = f"\"{python_exe}\" \"{script_path}\" --protocol \"%1\""
+    # Detect if running as a PyInstaller exe
+    is_exe = getattr(sys, 'frozen', False)
+    
+    if is_exe:
+        # Running as bundled exe
+        exe_path = Path(sys.executable).resolve()
+        cmd = f"\"{exe_path}\" --protocol \"%1\""
+    else:
+        # Running as Python script
+        python_exe = Path(sys.executable).resolve()
+        script_path = script_path.resolve()
+        cmd = f"\"{python_exe}\" \"{script_path}\" --protocol \"%1\""
 
     base = rf"Software\Classes\{scheme}"
     with winreg.CreateKey(winreg.HKEY_CURRENT_USER, base) as k:
